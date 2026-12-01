@@ -912,3 +912,7 @@ As grafias comuns de nomes próprios (まさひろ→正浩, ひろし→浩) ag
 ## 2026-12-01 openenglish.v1 呼び出しを版なしへ
 **日本語**: 本番で `openenglish.v1.*` が404になっていたため、クライアントを `openenglish.News` / `ChatProviders` / `CustomQa` へ変更。`is_running` は `.v1.` 判定をやめ、パスが Service/Method 形のとき POST。本番で News/For・ChatProviders/CompletePriority が 400(経路あり)を実測、cargo test 206件成功。windows 0.101 の大型更新は未了。
 **English**: Production returned 404 for `openenglish.v1.*`, so the client now calls the versionless `openenglish.News`, `ChatProviders` and `CustomQa`. `is_running` no longer keys on `.v1.`; it POSTs when the path is Service/Method. Production answers 400 (route exists) for News/For and ChatProviders/CompletePriority; 206 tests pass. The windows 0.101 major bump is still open.
+
+## 2026-12-01 windows 0.101 は見送り
+**日本語**: windows/windows-core 0.101 へ上げると `#[implement]` が Send+Sync を要求し、TSFの COM オブジェクト(Rc/RefCell/Cell を内部に持つ)が全てコンパイルエラーになった。内部状態を Mutex 等へ作り直す設計変更が要るため、0.62 のまま据え置き(未了)。
+**English**: Moving to windows/windows-core 0.101 makes `#[implement]` require Send + Sync, and the TSF COM objects (holding Rc/RefCell/Cell) all fail to compile. It needs a redesign of the internal state (Mutex etc.), so we stay on 0.62 (open).
