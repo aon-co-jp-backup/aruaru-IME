@@ -72,7 +72,7 @@ pub fn katakana_terms(lines: &[String]) -> Vec<String> {
 }
 
 fn fetch_country(agent: &crate::http::Agent, country: &str) -> Vec<String> {
-    let url = format!("https://maid-cafe.tokyo/openenglish.v1.News/For?country={}", country.replace(' ', "%20"));
+    let url = format!("https://maid-cafe.tokyo/openenglish.News/For?country={}", country.replace(' ', "%20"));
     let Ok(resp) = agent.post(&url).send_json(serde_json::json!({})) else { return vec![] };
     let Ok(v) = resp.into_json::<serde_json::Value>() else { return vec![] };
     v["items"]
@@ -112,7 +112,7 @@ pub fn lookup_in_background(word: &str) {
     std::thread::spawn(move || {
         let agent = crate::http::AgentBuilder::new().timeout(std::time::Duration::from_secs(10)).build();
         let q: String = w.bytes().map(|b| if b.is_ascii_alphanumeric() { (b as char).to_string() } else { format!("%{b:02X}") }).collect();
-        let url = format!("https://maid-cafe.tokyo/openenglish.v1.News/ArchiveSearch?q={q}&limit=3");
+        let url = format!("https://maid-cafe.tokyo/openenglish.News/ArchiveSearch?q={q}&limit=3");
         if let Some(v) = agent.post(&url).send_json(serde_json::json!({})).ok().and_then(|r| r.into_json::<serde_json::Value>().ok()) {
             let found: Vec<String> = v["items"]
                 .as_array()

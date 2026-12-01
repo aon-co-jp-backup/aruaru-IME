@@ -38,7 +38,7 @@ impl Client {
     pub fn public_answer(term: &str) -> Option<String> {
         let agent = crate::http::AgentBuilder::new().timeout(Duration::from_secs(10)).build();
         let v: Value = agent
-            .post("https://maid-cafe.tokyo/openenglish.v1.ChatProviders/CompletePriority")
+            .post("https://maid-cafe.tokyo/openenglish.ChatProviders/CompletePriority")
             .send_json(json!({"prompt": format!("Student: {term}について")}))
             .ok()?
             .into_json()
@@ -53,7 +53,7 @@ impl Client {
     pub fn public_custom_qa() -> Vec<(Vec<String>, String)> {
         let agent = crate::http::AgentBuilder::new().timeout(Duration::from_secs(10)).build();
         let Some(v) = agent
-            .post("https://maid-cafe.tokyo/openenglish.v1.CustomQa/CustomQaGet")
+            .post("https://maid-cafe.tokyo/openenglish.CustomQa/CustomQaGet")
             .send_json(json!({}))
             .ok()
             .and_then(|r| r.into_json::<Value>().ok())

@@ -107,7 +107,9 @@ impl Ledger {
 pub fn is_running(url: &str) -> bool {
     let agent = crate::http::AgentBuilder::new().timeout(Duration::from_secs(2)).build();
     // Connect の単純呼び出し(POST /<パッケージ>.<Service>/<Method>)は POST、それ以外(/healthz 等)は GET。
-    if url.contains(".v1.") {
+    let path = url.splitn(4, '/').nth(3).unwrap_or("");
+    let is_connect = path.contains('/') && path.split('/').next().is_some_and(|s| s.contains('.'));
+    if is_connect {
         agent.post(url).send_json(serde_json::json!({})).is_ok()
     } else {
         agent.get(url).call().is_ok()

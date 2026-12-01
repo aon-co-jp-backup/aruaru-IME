@@ -908,3 +908,7 @@ As grafias comuns de nomes próprios (まさひろ→正浩, ひろし→浩) ag
 ## 2026-11-28 cookie 0.18.3 (RUSTSEC-2026-0594)
 **日本語**: Cargo.lock の cookie を 0.18.3 に更新(API変更なし)。cargo check 成功。VPSは再ビルド未実施。
 **English**: Bumped cookie to 0.18.3 in Cargo.lock (no API change). cargo check passes. VPS not rebuilt.
+
+## 2026-12-01 openenglish.v1 呼び出しを版なしへ
+**日本語**: 本番で `openenglish.v1.*` が404になっていたため、クライアントを `openenglish.News` / `ChatProviders` / `CustomQa` へ変更。`is_running` は `.v1.` 判定をやめ、パスが Service/Method 形のとき POST。本番で News/For・ChatProviders/CompletePriority が 400(経路あり)を実測、cargo test 206件成功。windows 0.101 の大型更新は未了。
+**English**: Production returned 404 for `openenglish.v1.*`, so the client now calls the versionless `openenglish.News`, `ChatProviders` and `CustomQa`. `is_running` no longer keys on `.v1.`; it POSTs when the path is Service/Method. Production answers 400 (route exists) for News/For and ChatProviders/CompletePriority; 206 tests pass. The windows 0.101 major bump is still open.
