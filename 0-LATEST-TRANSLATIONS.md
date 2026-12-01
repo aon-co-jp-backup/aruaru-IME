@@ -5,16 +5,16 @@ Japanese and English are always the newest. Other languages are not translated e
 
 ## CLAUDE.md
 
-- 日本語 / ja: 2026-11-23 (latest)
-- English / en: 2026-11-20 (older than 2026-11-23)
-- 简体中文 / zh-Hans: 2026-11-20 (older than 2026-11-23)
-- 繁體中文 / zh-Hant: 2026-11-20 (older than 2026-11-23)
-- 한국어 / ko: 2026-11-20 (older than 2026-11-23)
-- Deutsch / de: 2026-11-20 (older than 2026-11-23)
-- Français / fr: 2026-11-20 (older than 2026-11-23)
-- Español / es: 2026-11-20 (older than 2026-11-23)
-- Português / pt: 2026-11-20 (older than 2026-11-23)
-- Русский / ru: 2026-11-20 (older than 2026-11-23)
+- 日本語 / ja: 2026-12-01 (latest)
+- English / en: 2026-11-20 (older than 2026-12-01)
+- 简体中文 / zh-Hans: 2026-11-20 (older than 2026-12-01)
+- 繁體中文 / zh-Hant: 2026-11-20 (older than 2026-12-01)
+- 한국어 / ko: 2026-11-20 (older than 2026-12-01)
+- Deutsch / de: 2026-11-20 (older than 2026-12-01)
+- Français / fr: 2026-11-20 (older than 2026-12-01)
+- Español / es: 2026-11-20 (older than 2026-12-01)
+- Português / pt: 2026-11-20 (older than 2026-12-01)
+- Русский / ru: 2026-11-20 (older than 2026-12-01)
 - العربية / ar: not yet / まだ
 - فارسی / fa: not yet / まだ
 
@@ -35,16 +35,16 @@ Japanese and English are always the newest. Other languages are not translated e
 
 ## PORTING.md
 
-- 日本語 / ja: 2026-11-28 (latest)
-- English / en: 2026-11-20 (older than 2026-11-28)
-- 简体中文 / zh-Hans: 2026-11-20 (older than 2026-11-28)
-- 繁體中文 / zh-Hant: 2026-11-20 (older than 2026-11-28)
-- 한국어 / ko: 2026-11-20 (older than 2026-11-28)
-- Deutsch / de: 2026-11-20 (older than 2026-11-28)
-- Français / fr: 2026-11-20 (older than 2026-11-28)
-- Español / es: 2026-11-20 (older than 2026-11-28)
-- Português / pt: 2026-11-20 (older than 2026-11-28)
-- Русский / ru: 2026-11-20 (older than 2026-11-28)
+- 日本語 / ja: 2026-12-01 (latest)
+- English / en: 2026-11-20 (older than 2026-12-01)
+- 简体中文 / zh-Hans: 2026-11-20 (older than 2026-12-01)
+- 繁體中文 / zh-Hant: 2026-11-20 (older than 2026-12-01)
+- 한국어 / ko: 2026-11-20 (older than 2026-12-01)
+- Deutsch / de: 2026-11-20 (older than 2026-12-01)
+- Français / fr: 2026-11-20 (older than 2026-12-01)
+- Español / es: 2026-11-20 (older than 2026-12-01)
+- Português / pt: 2026-11-20 (older than 2026-12-01)
+- Русский / ru: 2026-11-20 (older than 2026-12-01)
 - العربية / ar: not yet / まだ
 - فارسی / fa: not yet / まだ
 
