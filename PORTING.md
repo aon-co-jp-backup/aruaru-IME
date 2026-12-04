@@ -916,3 +916,7 @@ As grafias comuns de nomes próprios (まさひろ→正浩, ひろし→浩) ag
 ## 2026-12-01 windows 0.101 は見送り
 **日本語**: windows/windows-core 0.101 へ上げると `#[implement]` が Send+Sync を要求し、TSFの COM オブジェクト(Rc/RefCell/Cell を内部に持つ)が全てコンパイルエラーになった。内部状態を Mutex 等へ作り直す設計変更が要るため、0.62 のまま据え置き(未了)。
 **English**: Moving to windows/windows-core 0.101 makes `#[implement]` require Send + Sync, and the TSF COM objects (holding Rc/RefCell/Cell) all fail to compile. It needs a redesign of the internal state (Mutex etc.), so we stay on 0.62 (open).
+
+## 2026-12-04 依存の更新(version-control 通知)/ Dependency updates
+**日本語**: lopdf 0.47→0.48(コード変更なし、`aruaru-ime-core` の試験207件成功、tsf と daemon はビルド成功)。**windows 0.62→0.101 は保留**: 0.101 は COM の実装に `Send + Sync` を必須にした(コンパイルエラー132件)。TSF は単一スレッド用の `Rc`/`RefCell` で作ってあり、安全でない指定や排他ロックへの置き換えは、再入時の固まりを招くおそれがある。作り直しと実機の入力試験が要るため、0.62 のままにする。
+**English**: lopdf 0.47→0.48 (no code change; 207 `aruaru-ime-core` tests pass; tsf and daemon build). **windows 0.62→0.101 is on hold**: 0.101 requires `Send + Sync` for COM implementations (132 compile errors). The TSF code uses single-threaded `Rc`/`RefCell`; forcing it with unsafe impls or locks risks hangs on re-entry. It needs a redesign and real typing tests, so we stay on 0.62.
